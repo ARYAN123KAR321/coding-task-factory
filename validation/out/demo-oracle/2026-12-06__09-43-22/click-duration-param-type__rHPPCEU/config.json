@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "data/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__rHPPCEU",
+    "trials_dir": "validation/out/demo-oracle/2026-12-06__09-43-22",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7a8cd2cd-0b81-430f-b9e4-056c636b6ed1"
+}

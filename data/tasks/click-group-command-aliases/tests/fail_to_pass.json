@@ -1,0 +1,18 @@
+[
+  "test_outputs.py::test_alias_invokes_command",
+  "test_outputs.py::test_second_alias_invokes_same_command",
+  "test_outputs.py::test_real_name_still_works",
+  "test_outputs.py::test_command_aliases_mapping_exposed",
+  "test_outputs.py::test_no_command_aliases_by_default",
+  "test_outputs.py::test_aliases_hidden_from_list_commands",
+  "test_outputs.py::test_aliases_hidden_from_help",
+  "test_outputs.py::test_unknown_command_still_fails",
+  "test_outputs.py::test_alias_with_arguments",
+  "test_outputs.py::test_real_name_wins_over_alias_of_other_command",
+  "test_outputs.py::test_alias_colliding_with_command_name_raises",
+  "test_outputs.py::test_alias_with_subcommand_args_and_group_chain",
+  "test_outputs.py::test_get_command_returns_none_for_unknown",
+  "test_outputs.py::test_same_alias_twice_same_command_is_idempotent",
+  "test_outputs.py::test_commands_constructor_picks_up_command_aliases_attribute",
+  "test_outputs.py::test_commands_constructor_without_aliases_attr"
+]

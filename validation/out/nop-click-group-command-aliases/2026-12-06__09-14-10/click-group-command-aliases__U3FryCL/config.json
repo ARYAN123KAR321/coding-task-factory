@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "data/tasks/click-group-command-aliases"
+    },
+    "trial_name": "click-group-command-aliases__U3FryCL",
+    "trials_dir": "validation/out/nop-click-group-command-aliases/2026-12-06__09-14-10",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9a79fa91-5840-4c97-84be-9454108460e6"
+}

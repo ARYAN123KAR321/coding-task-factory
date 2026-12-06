@@ -1,0 +1,781 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 17 items
+
+../tests/test_outputs.py FFFFFFFFFFFF...FF                               [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_value_loaded_from_env_file ________________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce2fc20>
+envfile = <function envfile.<locals>.write at 0x7f9adcd58400>
+
+    def test_value_loaded_from_env_file(runner, envfile):
+        path = envfile("APP_HOST=file.example\n")
+>       result = runner.invoke(_cmd(env_file=path), [])
+
+/tests/test_outputs.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce75e20>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_value_loaded_from_env_fil0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_________________ test_environment_variable_wins_over_env_file _________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce77860>
+envfile = <function envfile.<locals>.write at 0x7f9adcb802c0>
+
+    def test_environment_variable_wins_over_env_file(runner, envfile):
+        path = envfile("APP_HOST=file.example\n")
+>       result = runner.invoke(_cmd(env_file=path), [], env={"APP_HOST": "env.example"})
+
+/tests/test_outputs.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce76f00>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_environment_variable_wins0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+____________________ test_command_line_wins_over_everything ____________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7fdd0>
+envfile = <function envfile.<locals>.write at 0x7f9adcb8fce0>
+
+    def test_command_line_wins_over_everything(runner, envfile):
+        path = envfile("APP_HOST=file.example\n")
+        result = runner.invoke(
+>           _cmd(env_file=path),
+            ["--host", "cli.example"],
+            env={"APP_HOST": "env.example"},
+        )
+
+/tests/test_outputs.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7c170>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_command_line_wins_over_ev0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+___________________ test_default_used_when_absent_everywhere ___________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce77050>
+envfile = <function envfile.<locals>.write at 0x7f9adcb81080>
+
+    def test_default_used_when_absent_everywhere(runner, envfile):
+        path = envfile("OTHER=value\n")
+>       result = runner.invoke(_cmd(env_file=path), [])
+
+/tests/test_outputs.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce77770>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_default_used_when_absent_0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_________________________ test_value_is_type_converted _________________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7eb70>
+envfile = <function envfile.<locals>.write at 0x7f9adcb80400>
+
+    def test_value_is_type_converted(runner, envfile):
+        path = envfile("COUNT=42\n")
+    
+        @click.command()
+>       @click.option("--count", envvar="COUNT", type=int, default=0, env_file=path)
+
+/tests/test_outputs.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7c1d0>
+param_decls = ('--count',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 0, 'env_file': '/tmp/pytest-of-agent/pytest-0/test_value_is_type_converted0/.env.1', 'envvar': 'COUNT'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_______________________ test_quoted_values_are_unquoted ________________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7f950>
+envfile = <function envfile.<locals>.write at 0x7f9adcb80040>
+
+    def test_quoted_values_are_unquoted(runner, envfile):
+        path = envfile('A="double"\nB=\'single\'\nC=  spaced  \n')
+    
+        @click.command()
+        @click.option("--a", envvar="A", env_file=path)
+        @click.option("--b", envvar="B", env_file=path)
+>       @click.option("--c", envvar="C", env_file=path)
+
+/tests/test_outputs.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7c9b0>
+param_decls = ('--c',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'env_file': '/tmp/pytest-of-agent/pytest-0/test_quoted_values_are_unquote0/.env.1', 'envvar': 'C'}
+default_is_missing = True
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_______________ test_comments_blank_lines_and_export_are_handled _______________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7d8b0>
+envfile = <function envfile.<locals>.write at 0x7f9adcb81c60>
+
+    def test_comments_blank_lines_and_export_are_handled(runner, envfile):
+        path = envfile("# a comment\n\nexport APP_HOST=exported\n\n")
+>       result = runner.invoke(_cmd(env_file=path), [])
+
+/tests/test_outputs.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7da90>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_comments_blank_lines_and_0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_____________________ test_line_without_equals_is_ignored ______________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce76b70>
+envfile = <function envfile.<locals>.write at 0x7f9adcb822a0>
+
+    def test_line_without_equals_is_ignored(runner, envfile):
+        path = envfile("GARBAGE\nAPP_HOST=ok\n")
+>       result = runner.invoke(_cmd(env_file=path), [])
+
+/tests/test_outputs.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce77d70>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_line_without_equals_is_ig0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+___________________ test_first_matching_envvar_name_is_used ____________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7fe60>
+envfile = <function envfile.<locals>.write at 0x7f9adcb827a0>
+
+    def test_first_matching_envvar_name_is_used(runner, envfile):
+        path = envfile("SECOND=fromsecond\nTHIRD=fromthird\n")
+>       result = runner.invoke(_cmd(envvar=["FIRST", "THIRD", "SECOND"], env_file=path), [])
+
+/tests/test_outputs.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7f3b0>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_first_matching_envvar_nam0/.env.1', 'envvar': ['FIRST', 'THIRD', 'SECOND']}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+______________________ test_missing_file_is_not_an_error _______________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7f680>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_missing_file_is_not_an_er0')
+
+    def test_missing_file_is_not_an_error(runner, tmp_path):
+        missing = str(tmp_path / "nope.env")
+>       result = runner.invoke(_cmd(env_file=missing), [])
+
+/tests/test_outputs.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7f770>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_missing_file_is_not_an_er0/nope.env', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+____________________ test_empty_entry_falls_back_to_default ____________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce80d40>
+envfile = <function envfile.<locals>.write at 0x7f9adcb81080>
+
+    def test_empty_entry_falls_back_to_default(runner, envfile):
+        path = envfile("APP_HOST=\n")
+>       result = runner.invoke(_cmd(env_file=path), [])
+
+/tests/test_outputs.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/test_outputs.py:29: in _cmd
+    @click.option("--host", envvar=envvar, default="localhost", **kwargs)
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce82360>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'default': 'localhost', 'env_file': '/tmp/pytest-of-agent/pytest-0/test_empty_entry_falls_back_to0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = False
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+____________________ test_single_value_for_multiple_option _____________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce7cec0>
+envfile = <function envfile.<locals>.write at 0x7f9adcb82980>
+
+    def test_single_value_for_multiple_option(runner, envfile):
+        path = envfile("TAGS=solo\n")
+    
+        @click.command()
+>       @click.option("--tag", "tags", envvar="TAGS", multiple=True, env_file=path)
+
+/tests/test_outputs.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce7cbf0>
+param_decls = ('--tag', 'tags'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'env_file': '/tmp/pytest-of-agent/pytest-0/test_single_value_for_multiple0/.env.1', 'envvar': 'TAGS'}
+default_is_missing = True
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_______________________ test_attribute_exposed_on_option _______________________
+
+    def test_attribute_exposed_on_option():
+>       opt = click.Option(["--host"], envvar="APP_HOST", env_file="/tmp/x.env")
+
+/tests/test_outputs.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce779e0>
+param_decls = ['--host'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'env_file': '/tmp/x.env', 'envvar': 'APP_HOST'}
+default_is_missing = True
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+_______________________ test_decorator_forwards_env_file _______________________
+
+runner = <click.testing.CliRunner object at 0x7f9adce80a70>
+envfile = <function envfile.<locals>.write at 0x7f9adcb82520>
+
+    def test_decorator_forwards_env_file(runner, envfile):
+        path = envfile("APP_HOST=decorated\n")
+    
+        @click.command()
+>       @click.option("--host", envvar="APP_HOST", env_file=path)
+
+/tests/test_outputs.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:365: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f9adce81df0>
+param_decls = ('--host',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = None, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False
+attrs = {'env_file': '/tmp/pytest-of-agent/pytest-0/test_decorator_forwards_env_fi0/.env.1', 'envvar': 'APP_HOST'}
+default_is_missing = True
+
+    def __init__(
+        self,
+        param_decls: t.Optional[t.Sequence[str]] = None,
+        show_default: t.Union[bool, str, None] = None,
+        prompt: t.Union[bool, str] = False,
+        confirmation_prompt: t.Union[bool, str] = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: t.Optional[bool] = None,
+        flag_value: t.Optional[t.Any] = None,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: t.Optional[t.Union[types.ParamType, t.Any]] = None,
+        help: t.Optional[str] = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+        default_is_missing = "default" not in attrs
+>       super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'env_file'
+
+src/click/core.py:2539: TypeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_requires_envvar
+PASSED ../tests/test_outputs.py::test_rejected_for_flags
+PASSED ../tests/test_outputs.py::test_arguments_do_not_get_the_feature
+FAILED ../tests/test_outputs.py::test_value_loaded_from_env_file - TypeError:...
+FAILED ../tests/test_outputs.py::test_environment_variable_wins_over_env_file
+FAILED ../tests/test_outputs.py::test_command_line_wins_over_everything - Typ...
+FAILED ../tests/test_outputs.py::test_default_used_when_absent_everywhere - T...
+FAILED ../tests/test_outputs.py::test_value_is_type_converted - TypeError: Pa...
+FAILED ../tests/test_outputs.py::test_quoted_values_are_unquoted - TypeError:...
+FAILED ../tests/test_outputs.py::test_comments_blank_lines_and_export_are_handled
+FAILED ../tests/test_outputs.py::test_line_without_equals_is_ignored - TypeEr...
+FAILED ../tests/test_outputs.py::test_first_matching_envvar_name_is_used - Ty...
+FAILED ../tests/test_outputs.py::test_missing_file_is_not_an_error - TypeErro...
+FAILED ../tests/test_outputs.py::test_empty_entry_falls_back_to_default - Typ...
+FAILED ../tests/test_outputs.py::test_single_value_for_multiple_option - Type...
+FAILED ../tests/test_outputs.py::test_attribute_exposed_on_option - TypeError...
+FAILED ../tests/test_outputs.py::test_decorator_forwards_env_file - TypeError...
+========================= 14 failed, 3 passed in 0.59s =========================

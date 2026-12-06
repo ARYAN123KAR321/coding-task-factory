@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "data/tasks/click-option-env-file"
+    },
+    "trial_name": "click-option-env-file__AA4zP5j",
+    "trials_dir": "validation/out/nop-click-option-env-file/2026-12-06__09-10-25",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8071dba4-cf70-49c9-b97d-0077330916ea"
+}

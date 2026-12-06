@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__09-08-45",
+    "jobs_dir": "validation/out/nop-click-duration-param-type",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "data/tasks/click-duration-param-type"
+        }
+    ]
+}

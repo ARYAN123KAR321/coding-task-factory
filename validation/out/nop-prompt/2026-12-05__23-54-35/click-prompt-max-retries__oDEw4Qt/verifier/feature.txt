@@ -1,0 +1,123 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 11 items
+
+../tests/test_outputs.py .FFFFFFFFF.                                     [100%]
+
+=================================== FAILURES ===================================
+______________________ test_valid_first_try_never_aborts _______________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bcdb560>
+
+    def test_valid_first_try_never_aborts(prompt_feed):
+        prompt_feed(["7"])
+        assert click.prompt("n", type=int) == 7
+        prompt_feed(["7"])
+>       assert click.prompt("n", type=int, max_retries=1) == 7
+E       TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:60: TypeError
+----------------------------- Captured stdout call -----------------------------
+n:
+_____________________ test_exhausting_retries_raises_abort _____________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59be55080>
+
+    def test_exhausting_retries_raises_abort(prompt_feed):
+        prompt_feed(["bad", "bad"])
+        with pytest.raises(click.Abort):
+>           click.prompt("n", type=int, max_retries=2)
+E           TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:66: TypeError
+_______________________ test_stops_reading_at_the_limit ________________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bcdb2e0>
+
+    def test_stops_reading_at_the_limit(prompt_feed):
+        prompt_feed(["bad", "bad", "SHOULD_NOT_BE_READ"])
+        with pytest.raises(click.Abort):
+>           click.prompt("n", type=int, max_retries=2)
+E           TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:72: TypeError
+__________________ test_zero_retries_aborts_on_first_invalid ___________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bcdbce0>
+
+    def test_zero_retries_aborts_on_first_invalid(prompt_feed):
+        prompt_feed(["bad"])
+        with pytest.raises(click.Abort):
+>           click.prompt("n", type=int, max_retries=0)
+E           TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:78: TypeError
+_____________________ test_one_invalid_then_valid_succeeds _____________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bb840e0>
+
+    def test_one_invalid_then_valid_succeeds(prompt_feed):
+        prompt_feed(["bad", "9"])
+>       assert click.prompt("n", type=int, max_retries=2) == 9
+E       TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:83: TypeError
+_________________ test_empty_input_with_default_is_not_a_retry _________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bb84360>
+
+    def test_empty_input_with_default_is_not_a_retry(prompt_feed):
+        # An empty input falls back to the default and ends the prompt. Because
+        # that is not a conversion failure, it does not count against
+        # ``max_retries`` -- so it still succeeds even with a zero retry budget,
+        # where any genuinely invalid input would abort.
+        prompt_feed([""])
+>       assert click.prompt("n", default=3, type=int, max_retries=0) == 3
+E       TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:92: TypeError
+___________________ test_choice_type_counts_invalid_as_retry ___________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bb844a0>
+
+    def test_choice_type_counts_invalid_as_retry(prompt_feed):
+        prompt_feed(["ruby", "python"])
+>       assert click.prompt("lang", type=click.Choice(["python"]), max_retries=3) == "python"
+E       TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:97: TypeError
+_____________________ test_none_explicitly_means_unlimited _____________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bb84ae0>
+
+    def test_none_explicitly_means_unlimited(prompt_feed):
+        prompt_feed(["a", "b", "c", "5"])
+>       assert click.prompt("n", type=int, max_retries=None) == 5
+E       TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:102: TypeError
+___________________ test_string_value_never_fails_conversion ___________________
+
+prompt_feed = <function prompt_feed.<locals>.feed at 0x7fb59bb84d60>
+
+    def test_string_value_never_fails_conversion(prompt_feed):
+        prompt_feed(["anything"])
+>       assert click.prompt("free text", max_retries=1) == "anything"
+E       TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_outputs.py:107: TypeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_default_is_unlimited
+PASSED ../tests/test_outputs.py::test_abort_maps_to_exit_code_one
+FAILED ../tests/test_outputs.py::test_valid_first_try_never_aborts - TypeErro...
+FAILED ../tests/test_outputs.py::test_exhausting_retries_raises_abort - TypeE...
+FAILED ../tests/test_outputs.py::test_stops_reading_at_the_limit - TypeError:...
+FAILED ../tests/test_outputs.py::test_zero_retries_aborts_on_first_invalid - ...
+FAILED ../tests/test_outputs.py::test_one_invalid_then_valid_succeeds - TypeE...
+FAILED ../tests/test_outputs.py::test_empty_input_with_default_is_not_a_retry
+FAILED ../tests/test_outputs.py::test_choice_type_counts_invalid_as_retry - T...
+FAILED ../tests/test_outputs.py::test_none_explicitly_means_unlimited - TypeE...
+FAILED ../tests/test_outputs.py::test_string_value_never_fails_conversion - T...
+========================= 9 failed, 2 passed in 0.11s ==========================

@@ -1,0 +1,18 @@
+{
+  "task": "click-option-env-file",
+  "reference_passes": true,
+  "mutants": [
+    {
+      "index": 0,
+      "file": "src/click/core.py",
+      "killed": true,
+      "detail": "exit_code == 0, result.output\n>       assert result.stdout.strip() == \"env.example\"\nE       AssertionError: assert 'file.example' == 'env.example'\nE         \nE         - env.example\nE         ?  --\nE         + file.example\nE         ? +++\n\ntests/factory_mutation/test_feature.py:47: AssertionError\n=========================== short test summary info ============================\nFAILED tests/factory_mutation/test_feature.py::test_environment_variable_wins_over_env_file\n1 failed, 16 passed in 0.06s\n"
+    },
+    {
+      "index": 1,
+      "file": "src/click/core.py",
+      "killed": true,
+      "detail": "rt result.stdout.strip() == \"[double][single][spaced]\"\nE       assert '[\"double\"][\\...le\\'][spaced]' == '[double][single][spaced]'\nE         \nE         - [double][single][spaced]\nE         + [\"double\"]['single'][spaced]\nE         ?  +      +  +      +\n\ntests/factory_mutation/test_feature.py:91: AssertionError\n=========================== short test summary info ============================\nFAILED tests/factory_mutation/test_feature.py::test_quoted_values_are_unquoted\n1 failed, 16 passed in 0.05s\n"
+    }
+  ]
+}

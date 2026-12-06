@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__09-02-03",
+    "jobs_dir": "validation/out/oracle-prompt",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "data/tasks/click-prompt-max-retries"
+        }
+    ]
+}

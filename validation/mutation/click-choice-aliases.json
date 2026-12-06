@@ -1,0 +1,18 @@
+{
+  "task": "click-choice-aliases",
+  "reference_passes": true,
+  "mutants": [
+    {
+      "index": 0,
+      "file": "src/click/types.py",
+      "killed": true,
+      "detail": "LED tests/factory_mutation/test_feature.py::test_alias_key_with_uppercase_is_matched_case_insensitively\nFAILED tests/factory_mutation/test_feature.py::test_alias_key_with_uppercase_respected_when_sensitive\nFAILED tests/factory_mutation/test_feature.py::test_option_accepts_alias_on_command_line\nFAILED tests/factory_mutation/test_feature.py::test_token_normalize_func_applies_to_alias\nFAILED tests/factory_mutation/test_feature.py::test_nargs_tuple_of_choices_with_alias\n9 failed, 10 passed in 0.07s\n"
+    },
+    {
+      "index": 1,
+      "file": "src/click/types.py",
+      "killed": true,
+      "detail": "l[\"Context\"] = None,\n    ) -> \"t.NoReturn\":\n        \"\"\"Helper method to fail with an invalid value message.\"\"\"\n>       raise BadParameter(message, ctx=ctx, param=param)\nE       click.exceptions.BadParameter: 'py' is not one of 'python', 'pypy'.\n\nsrc/click/types.py:137: BadParameter\n=========================== short test summary info ============================\nFAILED tests/factory_mutation/test_feature.py::test_alias_key_with_uppercase_is_matched_case_insensitively\n1 failed, 18 passed in 0.06s\n"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 16 items
+
+../tests/test_outputs.py ................                                [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_alias_invokes_command
+PASSED ../tests/test_outputs.py::test_second_alias_invokes_same_command
+PASSED ../tests/test_outputs.py::test_real_name_still_works
+PASSED ../tests/test_outputs.py::test_command_aliases_mapping_exposed
+PASSED ../tests/test_outputs.py::test_no_command_aliases_by_default
+PASSED ../tests/test_outputs.py::test_aliases_hidden_from_list_commands
+PASSED ../tests/test_outputs.py::test_aliases_hidden_from_help
+PASSED ../tests/test_outputs.py::test_unknown_command_still_fails
+PASSED ../tests/test_outputs.py::test_alias_with_arguments
+PASSED ../tests/test_outputs.py::test_real_name_wins_over_alias_of_other_command
+PASSED ../tests/test_outputs.py::test_alias_colliding_with_command_name_raises
+PASSED ../tests/test_outputs.py::test_alias_with_subcommand_args_and_group_chain
+PASSED ../tests/test_outputs.py::test_get_command_returns_none_for_unknown
+PASSED ../tests/test_outputs.py::test_same_alias_twice_same_command_is_idempotent
+PASSED ../tests/test_outputs.py::test_commands_constructor_picks_up_command_aliases_attribute
+PASSED ../tests/test_outputs.py::test_commands_constructor_without_aliases_attr
+============================== 16 passed in 0.08s ==============================

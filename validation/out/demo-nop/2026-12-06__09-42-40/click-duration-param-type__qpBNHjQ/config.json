@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "data/tasks/click-duration-param-type"
+    },
+    "trial_name": "click-duration-param-type__qpBNHjQ",
+    "trials_dir": "validation/out/demo-nop/2026-12-06__09-42-40",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "9c7bc0e1-b07e-4f68-bfc0-cc613fc67a48"
+}

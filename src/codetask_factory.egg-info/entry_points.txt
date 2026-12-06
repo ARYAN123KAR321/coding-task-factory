@@ -1,0 +1,2 @@
+[console_scripts]
+codetask-factory = codetask_factory.cli:main

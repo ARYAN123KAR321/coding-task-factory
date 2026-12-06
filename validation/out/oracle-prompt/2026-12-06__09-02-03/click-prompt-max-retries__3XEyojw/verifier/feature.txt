@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 11 items
+
+../tests/test_outputs.py ...........                                     [100%]
+
+==================================== PASSES ====================================
+______________________ test_valid_first_try_never_aborts _______________________
+----------------------------- Captured stdout call -----------------------------
+n:n:
+_____________________ test_exhausting_retries_raises_abort _____________________
+----------------------------- Captured stdout call -----------------------------
+n:Error: 'bad' is not a valid integer.
+n:Error: 'bad' is not a valid integer.
+_______________________ test_stops_reading_at_the_limit ________________________
+----------------------------- Captured stdout call -----------------------------
+n:Error: 'bad' is not a valid integer.
+n:Error: 'bad' is not a valid integer.
+__________________ test_zero_retries_aborts_on_first_invalid ___________________
+----------------------------- Captured stdout call -----------------------------
+n:Error: 'bad' is not a valid integer.
+_____________________ test_one_invalid_then_valid_succeeds _____________________
+----------------------------- Captured stdout call -----------------------------
+n:Error: 'bad' is not a valid integer.
+n:
+_________________ test_empty_input_with_default_is_not_a_retry _________________
+----------------------------- Captured stdout call -----------------------------
+n [3]:
+___________________ test_choice_type_counts_invalid_as_retry ___________________
+----------------------------- Captured stdout call -----------------------------
+lang (python):Error: 'ruby' is not 'python'.
+lang (python):
+_____________________ test_none_explicitly_means_unlimited _____________________
+----------------------------- Captured stdout call -----------------------------
+n:Error: 'a' is not a valid integer.
+n:Error: 'b' is not a valid integer.
+n:Error: 'c' is not a valid integer.
+n:
+___________________ test_string_value_never_fails_conversion ___________________
+----------------------------- Captured stdout call -----------------------------
+free text:
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_default_is_unlimited
+PASSED ../tests/test_outputs.py::test_valid_first_try_never_aborts
+PASSED ../tests/test_outputs.py::test_exhausting_retries_raises_abort
+PASSED ../tests/test_outputs.py::test_stops_reading_at_the_limit
+PASSED ../tests/test_outputs.py::test_zero_retries_aborts_on_first_invalid
+PASSED ../tests/test_outputs.py::test_one_invalid_then_valid_succeeds
+PASSED ../tests/test_outputs.py::test_empty_input_with_default_is_not_a_retry
+PASSED ../tests/test_outputs.py::test_choice_type_counts_invalid_as_retry
+PASSED ../tests/test_outputs.py::test_none_explicitly_means_unlimited
+PASSED ../tests/test_outputs.py::test_string_value_never_fails_conversion
+PASSED ../tests/test_outputs.py::test_abort_maps_to_exit_code_one
+============================== 11 passed in 0.10s ==============================

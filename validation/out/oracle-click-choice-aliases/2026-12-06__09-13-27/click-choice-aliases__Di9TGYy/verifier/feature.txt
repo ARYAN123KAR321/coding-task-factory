@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 17 items
+
+../tests/test_outputs.py .................                               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_single_alias_resolves_to_canonical
+PASSED ../tests/test_outputs.py::test_alias_maps_to_first_declared_choice
+PASSED ../tests/test_outputs.py::test_canonical_value_still_works
+PASSED ../tests/test_outputs.py::test_alias_never_returned
+PASSED ../tests/test_outputs.py::test_alias_stored_as_attribute
+PASSED ../tests/test_outputs.py::test_unknown_value_still_fails
+PASSED ../tests/test_outputs.py::test_case_sensitive_alias_by_default
+PASSED ../tests/test_outputs.py::test_case_insensitive_alias
+PASSED ../tests/test_outputs.py::test_invalid_alias_target_raises_value_error
+PASSED ../tests/test_outputs.py::test_aliases_not_added_to_choices_in_error_message
+PASSED ../tests/test_outputs.py::test_alias_not_shown_in_help_metavar
+PASSED ../tests/test_outputs.py::test_option_accepts_alias_on_command_line
+PASSED ../tests/test_outputs.py::test_token_normalize_func_applies_to_alias
+PASSED ../tests/test_outputs.py::test_aliases_attribute_stored
+PASSED ../tests/test_outputs.py::test_no_aliases_behaves_exactly_as_before
+PASSED ../tests/test_outputs.py::test_shell_complete_unaffected
+PASSED ../tests/test_outputs.py::test_nargs_tuple_of_choices_with_alias
+============================== 17 passed in 0.07s ==============================

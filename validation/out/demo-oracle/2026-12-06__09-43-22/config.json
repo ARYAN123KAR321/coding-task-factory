@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__09-43-22",
+    "jobs_dir": "validation/out/demo-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "data/tasks/click-duration-param-type"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__23-54-35",
+    "jobs_dir": "validation/out/nop-prompt",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "data/tasks/click-prompt-max-retries"
+        }
+    ]
+}

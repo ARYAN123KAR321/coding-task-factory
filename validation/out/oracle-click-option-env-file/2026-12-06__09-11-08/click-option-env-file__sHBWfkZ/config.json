@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "data/tasks/click-option-env-file"
+    },
+    "trial_name": "click-option-env-file__sHBWfkZ",
+    "trials_dir": "validation/out/oracle-click-option-env-file/2026-12-06__09-11-08",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "725d03e4-811e-4449-beae-b02fa93d08b6"
+}

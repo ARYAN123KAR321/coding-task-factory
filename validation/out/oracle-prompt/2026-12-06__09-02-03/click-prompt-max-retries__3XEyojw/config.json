@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "data/tasks/click-prompt-max-retries"
+    },
+    "trial_name": "click-prompt-max-retries__3XEyojw",
+    "trials_dir": "validation/out/oracle-prompt/2026-12-06__09-02-03",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a4dd63a0-f966-4904-8d13-68520ded54dd"
+}

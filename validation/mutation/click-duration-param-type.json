@@ -1,0 +1,18 @@
+{
+  "task": "click-duration-param-type",
+  "reference_passes": true,
+  "mutants": [
+    {
+      "index": 0,
+      "file": "src/click/types.py",
+      "killed": true,
+      "detail": "s_are_case_insensitive\nFAILED tests/factory_mutation/test_feature.py::test_default_unit_changes_bare_numbers\nFAILED tests/factory_mutation/test_feature.py::test_number_value_uses_default_unit\nFAILED tests/factory_mutation/test_feature.py::test_format_duration_is_canonical[5400-1h30m]\nFAILED tests/factory_mutation/test_feature.py::test_format_duration_is_canonical[90-1m30s]\nFAILED tests/factory_mutation/test_feature.py::test_format_duration_is_canonical[-5400--1h30m]\n9 failed, 26 passed in 0.08s\n"
+    },
+    {
+      "index": 1,
+      "file": "src/click/types.py",
+      "killed": true,
+      "detail": "t_converts_common_spans[1.5h-5400]\nFAILED tests/factory_mutation/test_feature.py::test_converts_common_spans[1w-604800]\nFAILED tests/factory_mutation/test_feature.py::test_converts_common_spans[90s-90]\nFAILED tests/factory_mutation/test_feature.py::test_converts_common_spans[2m-120]\nFAILED tests/factory_mutation/test_feature.py::test_converts_common_spans[3d-259200]\nFAILED tests/factory_mutation/test_feature.py::test_int_result_for_whole_seconds_float_for_remainder\n10 failed, 25 passed in 0.09s\n"
+    }
+  ]
+}

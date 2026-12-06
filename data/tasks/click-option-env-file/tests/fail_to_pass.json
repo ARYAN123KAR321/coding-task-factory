@@ -1,0 +1,19 @@
+[
+  "test_outputs.py::test_value_loaded_from_env_file",
+  "test_outputs.py::test_environment_variable_wins_over_env_file",
+  "test_outputs.py::test_command_line_wins_over_everything",
+  "test_outputs.py::test_default_used_when_absent_everywhere",
+  "test_outputs.py::test_value_is_type_converted",
+  "test_outputs.py::test_quoted_values_are_unquoted",
+  "test_outputs.py::test_comments_blank_lines_and_export_are_handled",
+  "test_outputs.py::test_line_without_equals_is_ignored",
+  "test_outputs.py::test_first_matching_envvar_name_is_used",
+  "test_outputs.py::test_missing_file_is_not_an_error",
+  "test_outputs.py::test_empty_entry_falls_back_to_default",
+  "test_outputs.py::test_single_value_for_multiple_option",
+  "test_outputs.py::test_requires_envvar",
+  "test_outputs.py::test_rejected_for_flags",
+  "test_outputs.py::test_arguments_do_not_get_the_feature",
+  "test_outputs.py::test_attribute_exposed_on_option",
+  "test_outputs.py::test_decorator_forwards_env_file"
+]

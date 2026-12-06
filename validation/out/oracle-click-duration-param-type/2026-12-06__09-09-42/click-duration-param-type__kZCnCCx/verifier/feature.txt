@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 35 items
+
+../tests/test_outputs.py ...................................             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_converts_common_spans[90-90]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[1h-3600]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[1h30m-5400]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[1h 30m-5400]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[500ms-0.5]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[1.5h-5400]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[1w-604800]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[90s-90]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[2m-120]
+PASSED ../tests/test_outputs.py::test_converts_common_spans[3d-259200]
+PASSED ../tests/test_outputs.py::test_sub_second_units_convert_approximately
+PASSED ../tests/test_outputs.py::test_int_result_for_whole_seconds_float_for_remainder
+PASSED ../tests/test_outputs.py::test_units_are_case_insensitive
+PASSED ../tests/test_outputs.py::test_negative_allowed_by_default
+PASSED ../tests/test_outputs.py::test_allow_negative_false_rejects
+PASSED ../tests/test_outputs.py::test_default_unit_changes_bare_numbers
+PASSED ../tests/test_outputs.py::test_invalid_default_unit_raises_value_error
+PASSED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[]
+PASSED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[   ]
+PASSED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[abc]
+PASSED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[5x]
+PASSED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[1hour]
+PASSED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[h]
+PASSED ../tests/test_outputs.py::test_unknown_unit_is_named_in_error
+PASSED ../tests/test_outputs.py::test_number_value_uses_default_unit
+PASSED ../tests/test_outputs.py::test_boolean_is_not_treated_as_number
+PASSED ../tests/test_outputs.py::test_registered_in_click_namespace
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[0-0s]
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[5400-1h30m]
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[86400-1d]
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[604800-1w]
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[90-1m30s]
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[0.5-500ms]
+PASSED ../tests/test_outputs.py::test_format_duration_is_canonical[-5400--1h30m]
+PASSED ../tests/test_outputs.py::test_usage_error_shows_type_name
+============================== 35 passed in 0.10s ==============================

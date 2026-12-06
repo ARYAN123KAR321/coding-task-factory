@@ -1,0 +1,346 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 16 items
+
+../tests/test_outputs.py FFFFFFFFFF.FFFFF                                [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_alias_invokes_command __________________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d8f1dac0>
+
+    def test_alias_invokes_command(runner):
+>       result = runner.invoke(_group(), ["co"])
+
+/tests/test_outputs.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+____________________ test_second_alias_invokes_same_command ____________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d89e3170>
+
+    def test_second_alias_invokes_same_command(runner):
+>       result = runner.invoke(_group(), ["ch"])
+
+/tests/test_outputs.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+__________________________ test_real_name_still_works __________________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d8a2b080>
+
+    def test_real_name_still_works(runner):
+>       result = runner.invoke(_group(), ["checkout"])
+
+/tests/test_outputs.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+_____________________ test_command_aliases_mapping_exposed _____________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d8a28230>
+
+    def test_command_aliases_mapping_exposed(runner):
+>       cli = _group()
+
+/tests/test_outputs.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+______________________ test_no_command_aliases_by_default ______________________
+
+    def test_no_command_aliases_by_default():
+        @click.group()
+        def cli():
+            pass
+    
+>       assert cli.command_aliases == {}
+E       AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:58: AttributeError
+____________________ test_aliases_hidden_from_list_commands ____________________
+
+    def test_aliases_hidden_from_list_commands():
+>       cli = _group()
+
+/tests/test_outputs.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+________________________ test_aliases_hidden_from_help _________________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d89e3530>
+
+    def test_aliases_hidden_from_help(runner):
+>       result = runner.invoke(_group(), ["--help"])
+
+/tests/test_outputs.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+_______________________ test_unknown_command_still_fails _______________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d899ab70>
+
+    def test_unknown_command_still_fails(runner):
+>       result = runner.invoke(_group(), ["nope"])
+
+/tests/test_outputs.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+__________________________ test_alias_with_arguments ___________________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d8a2a2a0>
+
+    def test_alias_with_arguments(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        @click.argument("name")
+        @click.option("--loud", is_flag=True)
+        def greet(name, loud):
+            msg = f"hi {name}"
+            click.echo(msg.upper() if loud else msg)
+    
+>       cli.add_command(greet, aliases=["g", "hello"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+/tests/test_outputs.py:92: TypeError
+_______________ test_real_name_wins_over_alias_of_other_command ________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d8a28740>
+
+    def test_real_name_wins_over_alias_of_other_command(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def real():
+            click.echo("real")
+    
+        @cli.command()
+        def other():
+            click.echo("other")
+    
+        # alias "real" for other must not shadow the actual command named real
+>       cli.add_command(other, aliases=["dup"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+/tests/test_outputs.py:112: TypeError
+_______________ test_alias_with_subcommand_args_and_group_chain ________________
+
+runner = <click.testing.CliRunner object at 0x7fd8d8a2a3f0>
+
+    def test_alias_with_subcommand_args_and_group_chain(runner):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.group()
+        def db():
+            pass
+    
+        @db.command()
+        def migrate():
+            click.echo("migrated")
+    
+>       db.add_command(migrate, aliases=["mg"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+/tests/test_outputs.py:148: TypeError
+__________________ test_get_command_returns_none_for_unknown ___________________
+
+    def test_get_command_returns_none_for_unknown():
+>       cli = _group()
+
+/tests/test_outputs.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+with_aliases = True
+
+    def _group(with_aliases=True):
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def checkout():
+            click.echo("checkout-ran")
+    
+        if with_aliases:
+>           cli.command_aliases  # attribute must exist
+E           AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:24: AttributeError
+_______________ test_same_alias_twice_same_command_is_idempotent _______________
+
+    def test_same_alias_twice_same_command_is_idempotent():
+        @click.group()
+        def cli():
+            pass
+    
+        @cli.command()
+        def status():
+            pass
+    
+>       cli.add_command(status, aliases=["st"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+/tests/test_outputs.py:169: TypeError
+_________ test_commands_constructor_picks_up_command_aliases_attribute _________
+
+    def test_commands_constructor_picks_up_command_aliases_attribute():
+        @click.command(name="remove")
+        def remove():
+            click.echo("removed")
+    
+        remove.aliases = ["rm"]  # type: ignore[attr-defined]
+    
+        cli = click.Group(name="cli", commands=[remove])
+>       assert cli.command_aliases == {"rm": "remove"}
+E       AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:182: AttributeError
+________________ test_commands_constructor_without_aliases_attr ________________
+
+    def test_commands_constructor_without_aliases_attr():
+        @click.command(name="list")
+        def list_cmd():
+            click.echo("listed")
+    
+        cli = click.Group(name="cli", commands=[list_cmd])
+>       assert cli.command_aliases == {}
+E       AttributeError: 'Group' object has no attribute 'command_aliases'. Did you mean: 'command_class'?
+
+/tests/test_outputs.py:194: AttributeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_alias_colliding_with_command_name_raises
+FAILED ../tests/test_outputs.py::test_alias_invokes_command - AttributeError:...
+FAILED ../tests/test_outputs.py::test_second_alias_invokes_same_command - Att...
+FAILED ../tests/test_outputs.py::test_real_name_still_works - AttributeError:...
+FAILED ../tests/test_outputs.py::test_command_aliases_mapping_exposed - Attri...
+FAILED ../tests/test_outputs.py::test_no_command_aliases_by_default - Attribu...
+FAILED ../tests/test_outputs.py::test_aliases_hidden_from_list_commands - Att...
+FAILED ../tests/test_outputs.py::test_aliases_hidden_from_help - AttributeErr...
+FAILED ../tests/test_outputs.py::test_unknown_command_still_fails - Attribute...
+FAILED ../tests/test_outputs.py::test_alias_with_arguments - TypeError: Group...
+FAILED ../tests/test_outputs.py::test_real_name_wins_over_alias_of_other_command
+FAILED ../tests/test_outputs.py::test_alias_with_subcommand_args_and_group_chain
+FAILED ../tests/test_outputs.py::test_get_command_returns_none_for_unknown - ...
+FAILED ../tests/test_outputs.py::test_same_alias_twice_same_command_is_idempotent
+FAILED ../tests/test_outputs.py::test_commands_constructor_picks_up_command_aliases_attribute
+FAILED ../tests/test_outputs.py::test_commands_constructor_without_aliases_attr
+========================= 15 failed, 1 passed in 0.16s =========================

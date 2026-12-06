@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "data/tasks/click-choice-aliases"
+    },
+    "trial_name": "click-choice-aliases__Di9TGYy",
+    "trials_dir": "validation/out/oracle-click-choice-aliases/2026-12-06__09-13-27",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "271ec4a7-178a-49be-b778-1dbb48fea7bf"
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__09-14-51",
+    "jobs_dir": "validation/out/oracle-click-group-command-aliases",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "data/tasks/click-group-command-aliases"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__09-10-25",
+    "jobs_dir": "validation/out/nop-click-option-env-file",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "data/tasks/click-option-env-file"
+        }
+    ]
+}

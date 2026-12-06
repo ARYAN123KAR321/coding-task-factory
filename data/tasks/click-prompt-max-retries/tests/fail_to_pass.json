@@ -1,0 +1,13 @@
+[
+  "test_outputs.py::test_default_is_unlimited",
+  "test_outputs.py::test_valid_first_try_never_aborts",
+  "test_outputs.py::test_exhausting_retries_raises_abort",
+  "test_outputs.py::test_stops_reading_at_the_limit",
+  "test_outputs.py::test_zero_retries_aborts_on_first_invalid",
+  "test_outputs.py::test_one_invalid_then_valid_succeeds",
+  "test_outputs.py::test_empty_input_with_default_is_not_a_retry",
+  "test_outputs.py::test_choice_type_counts_invalid_as_retry",
+  "test_outputs.py::test_none_explicitly_means_unlimited",
+  "test_outputs.py::test_string_value_never_fails_conversion",
+  "test_outputs.py::test_abort_maps_to_exit_code_one"
+]

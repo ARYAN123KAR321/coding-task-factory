@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "data/tasks/click-prompt-max-retries"
+    },
+    "trial_name": "click-prompt-max-retries__oDEw4Qt",
+    "trials_dir": "validation/out/nop-prompt/2026-12-05__23-54-35",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "1889cc4b-65ef-40f2-853b-e229a222a748"
+}

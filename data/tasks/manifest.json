@@ -1,0 +1,63 @@
+{
+  "repository": "pallets/click",
+  "base_commit": "934813e4d421071a1b3db3973c02fe2721359a6e",
+  "base_ref": "8.1.8",
+  "tasks": [
+    {
+      "blueprint": "click-duration-param-type",
+      "ok": true,
+      "stage": "packaged",
+      "detail": "",
+      "task_dir": "/home/kali/Desktop/claude exep/coding-task-factory/data/tasks/click-duration-param-type",
+      "patch_bytes": 6722,
+      "touched_files": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ]
+    },
+    {
+      "blueprint": "click-option-env-file",
+      "ok": true,
+      "stage": "packaged",
+      "detail": "",
+      "task_dir": "/home/kali/Desktop/claude exep/coding-task-factory/data/tasks/click-option-env-file",
+      "patch_bytes": 2956,
+      "touched_files": [
+        "src/click/core.py"
+      ]
+    },
+    {
+      "blueprint": "click-choice-aliases",
+      "ok": true,
+      "stage": "packaged",
+      "detail": "",
+      "task_dir": "/home/kali/Desktop/claude exep/coding-task-factory/data/tasks/click-choice-aliases",
+      "patch_bytes": 3002,
+      "touched_files": [
+        "src/click/types.py"
+      ]
+    },
+    {
+      "blueprint": "click-group-command-aliases",
+      "ok": true,
+      "stage": "packaged",
+      "detail": "",
+      "task_dir": "/home/kali/Desktop/claude exep/coding-task-factory/data/tasks/click-group-command-aliases",
+      "patch_bytes": 2395,
+      "touched_files": [
+        "src/click/core.py"
+      ]
+    },
+    {
+      "blueprint": "click-prompt-max-retries",
+      "ok": true,
+      "stage": "packaged",
+      "detail": "",
+      "task_dir": "/home/kali/Desktop/claude exep/coding-task-factory/data/tasks/click-prompt-max-retries",
+      "patch_bytes": 1965,
+      "touched_files": [
+        "src/click/termui.py"
+      ]
+    }
+  ]
+}

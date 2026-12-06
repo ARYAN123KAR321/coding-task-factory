@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "data/tasks/click-choice-aliases"
+    },
+    "trial_name": "click-choice-aliases__LKtooLC",
+    "trials_dir": "validation/out/nop-click-choice-aliases/2026-12-06__09-11-57",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "63844e17-e972-4a2d-b474-01f170e76e36"
+}

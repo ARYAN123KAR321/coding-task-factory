@@ -1,0 +1,598 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /tests
+collected 35 items
+
+../tests/test_outputs.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF             [100%]
+
+=================================== FAILURES ===================================
+______________________ test_converts_common_spans[90-90] _______________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8776b0>, value = '90'
+expected = 90
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+_____________________ test_converts_common_spans[1h-3600] ______________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f1850>, value = '1h'
+expected = 3600
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+____________________ test_converts_common_spans[1h30m-5400] ____________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f20f0>, value = '1h30m'
+expected = 5400
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+___________________ test_converts_common_spans[1h 30m-5400] ____________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f30e0>, value = '1h 30m'
+expected = 5400
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+____________________ test_converts_common_spans[500ms-0.5] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f2420>, value = '500ms'
+expected = 0.5
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+____________________ test_converts_common_spans[1.5h-5400] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f1df0>, value = '1.5h'
+expected = 5400
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+____________________ test_converts_common_spans[1w-604800] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f0b30>, value = '1w'
+expected = 604800
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+______________________ test_converts_common_spans[90s-90] ______________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f0530>, value = '90s'
+expected = 90
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+______________________ test_converts_common_spans[2m-120] ______________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f08c0>, value = '2m'
+expected = 120
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+____________________ test_converts_common_spans[3d-259200] _____________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8fbef0>, value = '3d'
+expected = 259200
+
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("90", 90),
+            ("1h", 3600),
+            ("1h30m", 5400),
+            ("1h 30m", 5400),
+            ("500ms", 0.5),
+            ("1.5h", 5400),
+            ("1w", 604800),
+            ("90s", 90),
+            ("2m", 120),
+            ("3d", 259200),
+        ],
+    )
+    def test_converts_common_spans(runner, value, expected):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", value])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:39: AttributeError
+_________________ test_sub_second_units_convert_approximately __________________
+
+    def test_sub_second_units_convert_approximately():
+        # Micro/nano seconds land in binary floats, so compare with a tolerance.
+>       assert abs(click.Duration()("100us", None, None) - 0.0001) < 1e-12
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:47: AttributeError
+____________ test_int_result_for_whole_seconds_float_for_remainder _____________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f90d0>
+
+    def test_int_result_for_whole_seconds_float_for_remainder(runner):
+>       assert isinstance(click.Duration()("1h30m", None, None), int)
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:52: AttributeError
+_______________________ test_units_are_case_insensitive ________________________
+
+    def test_units_are_case_insensitive():
+>       assert click.Duration()("1H30M", None, None) == 5400
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:58: AttributeError
+_______________________ test_negative_allowed_by_default _______________________
+
+    def test_negative_allowed_by_default():
+>       assert click.Duration()("-1.5h", None, None) == -5400
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:63: AttributeError
+______________________ test_allow_negative_false_rejects _______________________
+
+    def test_allow_negative_false_rejects():
+        with pytest.raises(click.BadParameter) as excinfo:
+>           click.Duration(allow_negative=False)("-5s", None, None)
+E           AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:68: AttributeError
+____________________ test_default_unit_changes_bare_numbers ____________________
+
+    def test_default_unit_changes_bare_numbers():
+>       assert click.Duration(default_unit="m")("5", None, None) == 300
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:73: AttributeError
+_________________ test_invalid_default_unit_raises_value_error _________________
+
+    def test_invalid_default_unit_raises_value_error():
+        with pytest.raises(ValueError):
+>           click.Duration(default_unit="fortnight")
+E           AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:79: AttributeError
+_________________ test_invalid_values_fail_as_bad_parameter[] __________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8fb590>, bad = ''
+
+    @pytest.mark.parametrize("bad", ["", "   ", "abc", "5x", "1hour", "h"])
+    def test_invalid_values_fail_as_bad_parameter(runner, bad):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", bad])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:84: AttributeError
+________________ test_invalid_values_fail_as_bad_parameter[   ] ________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8fba40>, bad = '   '
+
+    @pytest.mark.parametrize("bad", ["", "   ", "abc", "5x", "1hour", "h"])
+    def test_invalid_values_fail_as_bad_parameter(runner, bad):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", bad])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:84: AttributeError
+________________ test_invalid_values_fail_as_bad_parameter[abc] ________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8fa630>, bad = 'abc'
+
+    @pytest.mark.parametrize("bad", ["", "   ", "abc", "5x", "1hour", "h"])
+    def test_invalid_values_fail_as_bad_parameter(runner, bad):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", bad])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:84: AttributeError
+________________ test_invalid_values_fail_as_bad_parameter[5x] _________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8fb410>, bad = '5x'
+
+    @pytest.mark.parametrize("bad", ["", "   ", "abc", "5x", "1hour", "h"])
+    def test_invalid_values_fail_as_bad_parameter(runner, bad):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", bad])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:84: AttributeError
+_______________ test_invalid_values_fail_as_bad_parameter[1hour] _______________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f9be0>, bad = '1hour'
+
+    @pytest.mark.parametrize("bad", ["", "   ", "abc", "5x", "1hour", "h"])
+    def test_invalid_values_fail_as_bad_parameter(runner, bad):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", bad])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:84: AttributeError
+_________________ test_invalid_values_fail_as_bad_parameter[h] _________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f0f80>, bad = 'h'
+
+    @pytest.mark.parametrize("bad", ["", "   ", "abc", "5x", "1hour", "h"])
+    def test_invalid_values_fail_as_bad_parameter(runner, bad):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", bad])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:84: AttributeError
+_____________________ test_unknown_unit_is_named_in_error ______________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f2e70>
+
+    def test_unknown_unit_is_named_in_error(runner):
+        result = runner.invoke(
+>           _make_command(click.Duration()), ["--wait", "5x"]
+        )
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:91: AttributeError
+_____________________ test_number_value_uses_default_unit ______________________
+
+    def test_number_value_uses_default_unit():
+>       assert click.Duration() (120, None, None) == 120
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:98: AttributeError
+____________________ test_boolean_is_not_treated_as_number _____________________
+
+    def test_boolean_is_not_treated_as_number():
+        with pytest.raises(click.BadParameter):
+>           click.Duration()(True, None, None)
+E           AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:104: AttributeError
+______________________ test_registered_in_click_namespace ______________________
+
+    def test_registered_in_click_namespace():
+>       assert click.Duration is not None
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:108: AttributeError
+___________________ test_format_duration_is_canonical[0-0s] ____________________
+
+seconds = 0, expected = '0s'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+________________ test_format_duration_is_canonical[5400-1h30m] _________________
+
+seconds = 5400, expected = '1h30m'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+_________________ test_format_duration_is_canonical[86400-1d] __________________
+
+seconds = 86400, expected = '1d'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+_________________ test_format_duration_is_canonical[604800-1w] _________________
+
+seconds = 604800, expected = '1w'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+_________________ test_format_duration_is_canonical[90-1m30s] __________________
+
+seconds = 90, expected = '1m30s'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+_________________ test_format_duration_is_canonical[0.5-500ms] _________________
+
+seconds = 0.5, expected = '500ms'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+_______________ test_format_duration_is_canonical[-5400--1h30m] ________________
+
+seconds = -5400, expected = '-1h30m'
+
+    @pytest.mark.parametrize(
+        ("seconds", "expected"),
+        [
+            (0, "0s"),
+            (5400, "1h30m"),
+            (86400, "1d"),
+            (604800, "1w"),
+            (90, "1m30s"),
+            (0.5, "500ms"),
+            (-5400, "-1h30m"),
+        ],
+    )
+    def test_format_duration_is_canonical(seconds, expected):
+>       assert click.Duration.format_duration(seconds) == expected
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:125: AttributeError
+_______________________ test_usage_error_shows_type_name _______________________
+
+runner = <click.testing.CliRunner object at 0x7f61cf8f9670>
+
+    def test_usage_error_shows_type_name(runner):
+>       result = runner.invoke(_make_command(click.Duration()), ["--wait", "bogus"])
+E       AttributeError: module 'click' has no attribute 'Duration'
+
+/tests/test_outputs.py:129: AttributeError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_converts_common_spans[90-90] - Attribut...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[1h-3600] - Attrib...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[1h30m-5400] - Att...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[1h 30m-5400] - At...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[500ms-0.5] - Attr...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[1.5h-5400] - Attr...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[1w-604800] - Attr...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[90s-90] - Attribu...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[2m-120] - Attribu...
+FAILED ../tests/test_outputs.py::test_converts_common_spans[3d-259200] - Attr...
+FAILED ../tests/test_outputs.py::test_sub_second_units_convert_approximately
+FAILED ../tests/test_outputs.py::test_int_result_for_whole_seconds_float_for_remainder
+FAILED ../tests/test_outputs.py::test_units_are_case_insensitive - AttributeE...
+FAILED ../tests/test_outputs.py::test_negative_allowed_by_default - Attribute...
+FAILED ../tests/test_outputs.py::test_allow_negative_false_rejects - Attribut...
+FAILED ../tests/test_outputs.py::test_default_unit_changes_bare_numbers - Att...
+FAILED ../tests/test_outputs.py::test_invalid_default_unit_raises_value_error
+FAILED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[]
+FAILED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[   ]
+FAILED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[abc]
+FAILED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[5x]
+FAILED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[1hour]
+FAILED ../tests/test_outputs.py::test_invalid_values_fail_as_bad_parameter[h]
+FAILED ../tests/test_outputs.py::test_unknown_unit_is_named_in_error - Attrib...
+FAILED ../tests/test_outputs.py::test_number_value_uses_default_unit - Attrib...
+FAILED ../tests/test_outputs.py::test_boolean_is_not_treated_as_number - Attr...
+FAILED ../tests/test_outputs.py::test_registered_in_click_namespace - Attribu...
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[0-0s] - At...
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[5400-1h30m]
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[86400-1d]
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[604800-1w]
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[90-1m30s]
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[0.5-500ms]
+FAILED ../tests/test_outputs.py::test_format_duration_is_canonical[-5400--1h30m]
+FAILED ../tests/test_outputs.py::test_usage_error_shows_type_name - Attribute...
+============================== 35 failed in 0.28s ==============================

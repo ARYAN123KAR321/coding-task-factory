@@ -1,0 +1,17 @@
+[
+  "test_outputs.py::test_converts_common_spans",
+  "test_outputs.py::test_sub_second_units_convert_approximately",
+  "test_outputs.py::test_int_result_for_whole_seconds_float_for_remainder",
+  "test_outputs.py::test_units_are_case_insensitive",
+  "test_outputs.py::test_negative_allowed_by_default",
+  "test_outputs.py::test_allow_negative_false_rejects",
+  "test_outputs.py::test_default_unit_changes_bare_numbers",
+  "test_outputs.py::test_invalid_default_unit_raises_value_error",
+  "test_outputs.py::test_invalid_values_fail_as_bad_parameter",
+  "test_outputs.py::test_unknown_unit_is_named_in_error",
+  "test_outputs.py::test_number_value_uses_default_unit",
+  "test_outputs.py::test_boolean_is_not_treated_as_number",
+  "test_outputs.py::test_registered_in_click_namespace",
+  "test_outputs.py::test_format_duration_is_canonical",
+  "test_outputs.py::test_usage_error_shows_type_name"
+]
